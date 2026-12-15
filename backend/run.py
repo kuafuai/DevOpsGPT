@@ -2,8 +2,9 @@ from app.extensions import db
 from app.flask_ext import limiter_ip
 import datetime
 from app.controllers import register_controllers
-from flask import Flask, request
+from flask import Flask, request, session
 from flask_cors import CORS
+from app.models.user import User
 from app.models.tenant_pro import Tenant
 from app.pkgs.tools import storage
 from app.pkgs.scheduler import register_job
@@ -20,6 +21,7 @@ app = Flask(__name__)
 CORS(app)
 app.secret_key = APP_SECRET_KEY
 app.config.from_pyfile('config.py')
+app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE='Lax')
 
 NOT_CHECK_LOGIN_PATH = [
     '/user/send_launch_code',
@@ -41,7 +43,7 @@ NOT_CHECK_LOGIN_PATH = [
 
 @app.before_request
 def require_login():
-    # 开启自动登录，直接设置
+    # Local demo mode only. Remote AUTO_LOGIN is rejected during config validation.
     if AUTO_LOGIN:
         storage.set("username", "demo_user")
         storage.set("user_id", 1)
@@ -51,8 +53,9 @@ def require_login():
     # 不需要验证登录状态的接口
     if path in NOT_CHECK_LOGIN_PATH:
         pass
-    # 如果未登录返回错误
-    elif not storage.get("username") or not storage.get("user_id"):
+    # Validate both the signature (done by Flask) and the current configured user.
+    elif not User.getAuthenticatedUser(storage.get("username"), storage.get("user_id")):
+        session.clear()
         return {'success': False, 'error': 'Access denied', 'code': 401}
     # 如果登录了，验证组织状态和是否有操作权限
     else:

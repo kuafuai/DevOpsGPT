@@ -2,7 +2,7 @@
 
 1. Clone the latest code or select a released version.
 2. Generate the configuration file: Copy `env.yaml.tpl` and rename it to `env.yaml`.
-3. Modify the configuration file: Edit `env.yaml` and add the necessary information such as GPT Token .
+3. Modify the configuration file: Edit `env.yaml`, add the necessary information such as GPT Token, and replace the demo password in `USERS`. Keep `APP_SECRET_KEY` empty to generate a random secret on first start.
 4. Run the service: Execute `sh run.sh` on Linux or Mac, or double-click `run.bat` on Windows.
 5. Access the service: Access the service through a browser (check the startup log for the access address, default is http://127.0.0.1:8080).
 6. Complete requirement development: Follow the instructions on the page to complete requirement development, and view the generated code in the `./workspace` directory.
@@ -16,7 +16,14 @@
 3. LANGUAGE: Language.
 4. LLM_MODEL: Model.
 5. GPT_KEYS: Keys for GPT, configure OpenAI and Azure API information (replace sk-xxxx with your key). If you don't need a certain type of API, delete the corresponding element entirely (openai/azure). Note: Do not add a comma after the last element in the array. You might need to use a global proxy to access the API.
-6. USERS: Login user configuration.
+6. USERS: Login usernames and passwords. Replace the demo password before use. Passwords are stored as plaintext in the local configuration, so use a unique password and protect the configuration file.
+7. APP_SECRET_KEY: Secret used to sign login sessions. Leave empty or omit it to generate and persist a random secret in `env.yaml` on first start. The file must be writable (including when mounted into Docker). Do not reuse a secret from a template or another deployment. Never commit `env.yaml`. Existing sessions are invalidated when the secret changes.
+8. AUTO_LOGIN: Disabled by default. For local demos only; the backend must listen on `127.0.0.1`, `localhost` or `::1`, and `demo_user` must exist in `USERS`.
+9. BACKEND_HOST: Defaults to `127.0.0.1`. Changing it to `0.0.0.0` exposes the backend to other machines; do so only behind appropriate network access controls, with AUTO_LOGIN disabled.
+
+### Authentication upgrade
+
+If an existing `env.yaml` contains the former shared `APP_SECRET_KEY`, DevOpsGPT refuses to start. Replace its value with `''`, then restart to generate a new secret. Existing deployments should also set `AUTO_LOGIN: false` and `BACKEND_HOST: '127.0.0.1'` unless remote access is deliberately configured. Log in again after the upgrade.
 
 ### Git Configuration
 

@@ -51,7 +51,7 @@ AI Driven Software Development Automation Solution（略称: DevOpsGPT）へよ�
 1. ソースコードの実行
     1. [リリースバージョン](https://github.com/kuafuai/DevOpsGPT/releases)を選択するか、最新のコードをクローン（不安定）し、SQLiteとPython 3.7以上を準備します。
     2. 設定ファイルの生成：`env.yaml.tpl`をコピーして`env.yaml`として名前を変更します。
-    3. 設定ファイルの変更：`env.yaml`を編集し、必要なGPTトークンなどを追加します。
+    3. 設定ファイルの変更：`env.yaml`を編集し、必要なGPTトークンなどを追加し、`USERS`のデモパスワードを変更します。`APP_SECRET_KEY`は空のままにすると、初回起動時にランダムなシークレットが生成されます。
     4. サービスの実行：LinuxまたはMacで`sh run.sh`を実行し、Windowsで`run.bat`をダブルクリックして実行します。
     5. サービスへのアクセス：ブラウザを使用してサービスにアクセスします（起動ログに表示されるアクセスアドレス、デフォルトは http://127.0.0.1:8080）。
     6. 要件の開発の完了：ページの案内に従って要件の開発を完了し、`./workspace`ディレクトリで生成されたコードを確認します。
@@ -59,7 +59,7 @@ AI Driven Software Development Automation Solution（略称: DevOpsGPT）へよ�
 2. Dockerの実行
     1. ディレクトリを作成します：`mkdir -p workspace`
     2. コードリポジトリから [env.yaml.tpl](https://github.com/kuafuai/DevOpsGPT/blob/master/env.yaml.tpl) を現在のディレクトリにコピーし、`env.yaml` として名前を変更します。
-    3. 設定ファイルの変更：`env.yaml`を編集し、必要なGPTトークンなどを追加します。
+    3. 設定ファイルの変更：`env.yaml`を編集し、必要なGPTトークンなどを追加し、`USERS`のデモパスワードを変更します。`APP_SECRET_KEY`は空のままにすると、初回起動時にランダムなシークレットが生成されます。
     4. ```
         docker run -it \
         -v$PWD/workspace:/app/workspace \

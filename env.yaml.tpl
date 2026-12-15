@@ -62,9 +62,11 @@ BACKEND_PORT: 8081
 AICODER_ALLOWED_ORIGIN: '["http://127.0.0.1:8080"]'
 BACKEND_URL: 'http://127.0.0.1:8081'
 
-BACKEND_HOST: '0.0.0.0'
-BACKEND_DEBUG: true
-APP_SECRET_KEY: 'Es*lsnGptDevOps'
+# Keep the backend local unless access from other machines is explicitly required.
+BACKEND_HOST: '127.0.0.1'
+BACKEND_DEBUG: false
+# Leave empty to generate and persist a random secret in env.yaml on first start.
+APP_SECRET_KEY: ''
 WORKSPACE_PATH: './workspace/'
 SQLALCHEMY_DATABASE_URI: 'sqlite:///../db/database.db'
 MODE: "REAL" # FAKE、REAL
@@ -97,7 +99,8 @@ ALIPAY_ID: "666"
 ALIPAY_PRIVATE_KEY: "xxxx"
 ALIPAY_PUBLIC_KEY: "xxxx"
 
-AUTO_LOGIN: true
+# Local demo mode only. Replace the demo password before enabling AUTO_LOGIN.
+AUTO_LOGIN: false
 USERS: |
   {
     "demo_user": "123456"

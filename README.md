@@ -57,7 +57,7 @@ Vists [kuafuai.net](https://www.kuafuai.net)
 1. Run with source code
     1. Download the [released version](https://github.com/kuafuai/DevOpsGPT/releases), or clone the latest code(instability), Ensure SQLite and Python3.7 or later is ready.
     2. Generate the configuration file: Copy `env.yaml.tpl` and rename it to `env.yaml`.
-    3. Modify the configuration file: Edit `env.yaml` and add the necessary information such as GPT Token (refer to [documentation link](docs/DOCUMENT.md) for detailed instructions).
+    3. Modify the configuration file: Edit `env.yaml`, add the necessary information such as GPT Token, and replace the demo password in `USERS`. Keep `APP_SECRET_KEY` empty to generate a random secret on first start.
     4. Run the service: Execute `sh run.sh` on Linux or Mac, or double-click `run.bat` on Windows.
     5. Access the service: Access the service through a browser (check the startup log for the access address, default is http://127.0.0.1:8080).
     6. Complete requirement development: Follow the instructions on the page to complete requirement development, and view the generated code in the `./workspace` directory.
